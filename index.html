@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootcamp Prático: Back-End, APIs e Monitoramento | Educação Profissional Paulista</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f4f7f6; }
+        header { background: linear-gradient(135deg, #004d61, #00839e); color: white; padding: 2rem; text-align: center; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem; overflow: hidden; }
+        .card-header { background: #e8f4f8; padding: 15px 20px; border-bottom: 1px solid #ddd; font-weight: bold; color: #004d61; display: flex; justify-content: space-between; align-items: center;}
+        .card-body { padding: 20px; }
+        .badge { background: #ff9800; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+        .time-badge { background: #4caf50; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;}
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; }
+        code { font-family: 'Courier New', Courier, monospace; }
+        .alert { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .info { background: #d1ecf1; border-left: 5px solid #17a2b8; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .step-number { display: inline-block; background: #00839e; color: white; width: 30px; height: 30px; text-align: center; line-height: 30px; border-radius: 50%; margin-right: 10px; font-weight: bold;}
+        footer { background: #004d61; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        a { color: #00839e; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .progress-bar { background: #ddd; height: 10px; border-radius: 5px; margin: 20px 0; overflow: hidden;}
+        .progress { background: #4caf50; height: 100%; width: 0%; transition: width 0.5s;}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚀 Bootcamp Prático: Back-End, APIs e Monitoramento</h1>
+    <p>Unindo Frameworks, Integrações e Segurança em um único projeto real.</p>
+    <p><em>Baseado nas aulas [SIS]ANO2C2B3S17A1, S17A2 e S16A3 | Técnico em Desenvolvimento de Sistemas</em></p>
+</header>
+
+<div class="container">
+
+    <!-- INTRODUÇÃO -->
+    <div class="card">
+        <div class="card-header">
+            <span>📋 Visão Geral do Hands-on</span>
+            <span class="time-badge">⏱️ 120 Minutos (100% Prático)</span>
+        </div>
+        <div class="card-body">
+            <p>Bem-vindo(a) ao nosso laboratório prático! Hoje, você não vai apenas ler sobre conceitos. Você vai <strong>construir uma API completa</strong> usando um framework Back-End, integrá-la com serviços de terceiros (API/SDK) e implementar um sistema de Logs para monitoramento de segurança e desempenho.</p>
+            
+            <div class="progress-bar"><div class="progress" style="width: 0%;"></div></div>
+            
+            <h3>O que vamos construir?</h3>
+            <p>Uma <strong>API de Consulta de Frete e Endereço</strong> que:
+            <ol>
+                <li>Usa <strong>Express (Node.js)</strong> como framework (Aula 1).</li>
+                <li>Integra com a <strong>API ViaCEP</strong> usando tratamento de erros e autenticação simulada (Aula 2).</li>
+                <li>Possui um <strong>Middleware de Logs</strong> para monitorar acessos, IPs e erros, simulando o envio para ferramentas como ELK Stack/Prometheus (Aula 3).</li>
+            </ol>
+            </p>
+            <div class="alert">
+                <strong>🛠️ Pré-requisitos:</strong> Node.js instalado, VS Code (ou editor de preferência) e o Postman/cURL para testes.
+            </div>
+        </div>
+    </div>
+
+    <!-- MÓDULO 1 -->
+    <div class="card">
+        <div class="card-header">
+            <span><span class="step-number">1</span> O Poder dos Frameworks: Setup com Express</span>
+            <span class="time-badge">⏱️ 30 Min</span>
+        </div>
+        <div class="card-body">
+            <p>Como vimos na <strong>Aula 1</strong>, frameworks como o Express (Node.js) ou Django (Python) aceleram o desenvolvimento, lidando com roteamento e requisições HTTP para que você foque na regra de negócio.</p>
+            
+            <h3>🔨 Mão na Massa: Inicializando o Projeto</h3>
+            <p>Abra seu terminal e execute os comandos abaixo para criar a base do nosso framework:</p>
+            <pre><code>mkdir api-monitorada
+cd api-monitorada
+npm init -y
+npm install express axios</code></pre>
+            
+            <div class="info">
+                <strong>💡 Por que o Axios?</strong> O `axios` é uma biblioteca (que funciona como um mini-SDK) excelente para fazer requisições HTTP para APIs externas.
+            </div>
+
+            <p>Crie o arquivo <code>server.js</code> e adicione a estrutura base do Express:</p>
+            <pre><code>const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.use(express.json()); // Permite receber JSON no corpo da requisição
+
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'API Online', framework: 'Express' });
+});
+
+app.listen(PORT, () => {
+    console.log(`🚀 Servidor rodando na porta ${PORT}`);
+});</code></pre>
+            <p><em>Teste rodando <code>node server.js</code> e acesse <code>http://localhost:3000/health</code> no navegador.</em></p>
+        </div>
+    </div>
+
+    <!-- MÓDULO 2 -->
+    <div class="card">
+        <div class="card-header">
+            <span><span class="step-number">2</span> Integração Poderosa: API e Tratamento de Erros</span>
+            <span class="time-badge">⏱️ 40 Min</span>
+        </div>
+        <div class="card-body">
+            <p>Na <strong>Aula 2</strong>, aprendemos que APIs e SDKs simplificam a integração com serviços externos (como gateways de pagamento ou mapas). Porém, <strong>o tratamento de erros e a segurança são cruciais</strong>.</p>
+            
+            <h3>🔨 Mão na Massa: Consumindo a API ViaCEP</h3>
+            <p>Vamos criar um endpoint que recebe um CEP, consulta a API pública do ViaCEP e retorna os dados. Vamos simular também a necessidade de uma "Chave de API" (Autenticação).</p>
+            
+            <p>Adicione este código ao seu <code>server.js</code>:</p>
+            <pre><code>const axios = require('axios');
+
+// Simulação de Middleware de Autenticação (Segurança)
+const validarToken = (req, res, next) => {
+    const token = req.headers['x-api-key'];
+    if (!token || token !== 'MINHA_CHAVE_SECRETA_123') {
+        // Log de tentativa de acesso não autorizado (Segurança)
+        console.warn(`[ALERTA DE SEGURANÇA] Tentativa de acesso sem token de IP: ${req.ip}`);
+        return res.status(401).json({ erro: 'Não autorizado. Token inválido.' });
+    }
+    next();
+};
+
+// Rota de Integração com API Externa
+app.get('/api/endereco/:cep', validarToken, async (req, res) => {
+    const { cep } = req.params;
+    
+    try {
+        // Integração com Serviço de Terceiros (API ViaCEP)
+        const response = await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+        
+        if (response.data.erro) {
+            return res.status(404).json({ erro: 'CEP não encontrado.' });
+        }
+
+        res.status(200).json({
+            message: 'Dados obtidos via API de terceiros',
+            endereco: response.data
+        });
+    } catch (error) {
+        // Tratamento de Erros (Essencial para estabilidade)
+        console.error(`[ERRO CRÍTICO] Falha na API externa: ${error.message}`);
+        res.status(500).json({ erro: 'Erro interno ao consultar o serviço de endereço.' });
+    }
+});</code></pre>
+
+            <div class="alert">
+                <strong>🧠 Conceito Aplicado:</strong> Note o bloco <code>try...catch</code>. Se a API do ViaCEP cair (Erro 500), nossa API não quebra silenciosamente; nós capturamos, logamos o erro e retornamos uma mensagem amigável ao cliente, garantindo a <strong>estabilidade</strong> ensinada na Aula 2.
+            </div>
+        </div>
+    </div>
+
+    <!-- MÓDULO 3 -->
+    <div class="card">
+        <div class="card-header">
+            <span><span class="step-number">3</span> Raio-X da Aplicação: Logs e Monitoramento</span>
+            <span class="time-badge">⏱️ 30 Min</span>
+        </div>
+        <div class="card-body">
+            <p>Como discutiram na <strong>Aula 3</strong>, ferramentas como <strong>ELK Stack, Prometheus e Datadog</strong> são vitais. Elas coletam <strong>Logs</strong> e <strong>Métricas</strong> para detectar lentidão ou ataques (como DDoS). Vamos criar nosso próprio "coletor de logs" local!</p>
+            
+            <h3>🔨 Mão na Massa: Middleware de Monitoramento</h3>
+            <p>Adicione este middleware <strong>no topo</strong> do seu <code>server.js</code> (logo após o <code>app.use(express.json())</code>). Ele vai agir como o <em>Logstash</em> do ELK Stack, capturando tudo.</p>
+            
+            <pre><code>// Middleware de Monitoramento e Análise de Logs
+app.use((req, res, next) => {
+    const inicio = Date.now();
+    
+    // Hook para capturar o tempo de resposta e status code ao finalizar
+    res.on('finish', () => {
+        const duracao = Date.now() - inicio;
+        const logEntry = {
+            timestamp: new Date().toISOString(),
+            metodo: req.method,
+            url: req.originalUrl,
+            ip_cliente: req.ip,
+            status_code: res.statusCode,
+            tempo_resposta_ms: duracao,
+            user_agent: req.get('User-Agent')
+        };
+        
+        // Simulando o envio para o Kibana / Elasticsearch
+        console.log('📊 [LOG DE MONITORAMENTO]', JSON.stringify(logEntry, null, 2));
+        
+        // Alerta de Lentidão (Simulando alerta do Prometheus/Grafana)
+        if (duracao > 1000) {
+            console.warn('⚠️ [ALERTA DE PERFORMANCE] Endpoint lento detectado!');
+        }
+        
+        // Alerta de Erro de Servidor
+        if (res.statusCode >= 500) {
+            console.error('🚨 [ALERTA DE SEGURANÇA/ERRO] Falha interna registrada.');
+        }
+    });
+    
+    next();
+});</code></pre>
+            
+            <div class="info">
+                <strong>💡 O que acabamos de fazer?</strong> Criamos um sistema que rastreia <strong>quem</strong> acessa (IP), <strong>o quê</strong> acessou (URL), <strong>quanto tempo</strong> demorou (Métrica de Performance) e <strong>se houve erro</strong> (Log de Erro). É exatamente isso que ferramentas como o <em>Splunk</em> e <em>Datadog</em> fazem em escala empresarial!
+            </div>
+        </div>
+    </div>
+
+    <!-- MÓDULO 4 -->
+    <div class="card">
+        <div class="card-header">
+            <span><span class="step-number">4</span> Desafio Final: Testes e Análise de Cenários</span>
+            <span class="time-badge">⏱️ 20 Min</span>
+        </div>
+        <div class="card-body">
+            <p>Agora vamos atuar como a equipe de TI do cenário da <strong>Aula 3</strong> (o e-commerce na Black Friday). Vamos testar nossa API e analisar os logs gerados.</p>
+            
+            <h3>🚦 Cenários de Teste (Use o Postman ou cURL)</h3>
+            
+            <p><strong>Cenário A: Acesso Negado (Segurança)</strong></p>
+            <p>Tente acessar sem o token. Observe o console do Node.js buscando por <code>[ALERTA DE SEGURANÇA]</code>.</p>
+            <pre><code>curl http://localhost:3000/api/endereco/01001000</code></pre>
+            
+            <p><strong>Cenário B: Sucesso e Monitoramento (Performance)</strong></p>
+            <p>Acesse com o token correto. Observe o <code>tempo_resposta_ms</code> no log.</p>
+            <pre><code>curl -H "x-api-key: MINHA_CHAVE_SECRETA_123" http://localhost:3000/api/endereco/01001000</code></pre>
+
+            <p><strong>Cenário C: Erro de API Externa (Tratamento de Erros)</strong></p>
+            <p>Envie um CEP inválido para forçar um erro ou teste de limite.</p>
+            <pre><code>curl -H "x-api-key: MINHA_CHAVE_SECRETA_123" http://localhost:3000/api/endereco/00000000</code></pre>
+
+            <h3>📝 Análise dos Logs (O "Pós-Partida")</h3>
+            <p>Olhe para o terminal do seu servidor. Você acabou de gerar dados que, em um ambiente real, estariam sendo lidos pelo <strong>Grafana</strong> para gerar gráficos de uso de CPU e pelo <strong>Kibana</strong> para filtrar tentativas de ataque por IP!</p>
+        </div>
+    </div>
+
+    <!-- CONCLUSÃO -->
+    <div class="card" style="background: linear-gradient(135deg, #e8f4f8, #ffffff); border: 2px solid #00839e;">
+        <div class="card-body" style="text-align: center;">
+            <h2>🏆 Parabéns! Você concluiu o Bootcamp Prático!</h2>
+            <p>Você acabou de unir três pilares fundamentais do Back-End moderno:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>✅ <strong>Frameworks:</strong> Estruturou a aplicação com Express.</li>
+                <li>✅ <strong>Integrações:</strong> Conectou com APIs externas com segurança e tratamento de falhas.</li>
+                <li>✅ <strong>Monitoramento:</strong> Implementou Logs para garantir estabilidade e detectar ameaças.</li>
+            </ul>
+            <p><em>"Proteja os sistemas desde o início! O monitoramento contínuo é o que separa uma aplicação amadora de uma aplicação empresarial."</em></p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p><strong>Referências e Estudos Adicionais</strong></p>
+    <p>
+        <a href="https://aws.amazon.com/pt/compare/the-difference-between-sdk-and-api/" target="_blank">AWS: Diferença entre SDK e API</a> | 
+        <a href="https://www.youtube.com/watch?v=CCp30BD9uRo&t=1s" target="_blank">Vídeo: DevSecOps (Código Fonte TV)</a> | 
+        <a href="https://www.ibm.com/br-pt/topics/api-security" target="_blank">IBM: O que é segurança de API?</a>
+    </p>
+    <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.8;">© Educação Profissional Paulista - Técnico em Desenvolvimento de Sistemas | SEDUC-SP</p>
+</footer>
+
+</body>
+</html>
